@@ -59,7 +59,7 @@ function parse_matlab_string(data_string::String; extended=false)
                 matlab_dict[name] = value
             end
         else
-            @_warn("Matlab parser skipping the following line:\n  $(line)")
+            line == "];" || @_warn("Matlab parser skipping the following line:\n  $(line)")
         end
 
         index += 1
